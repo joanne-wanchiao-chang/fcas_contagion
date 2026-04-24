@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "paper-search-mcp": {
+      "command": "uv",
+      "args": [
+        "--directory", "${PAPER_SEARCH_MCP_DIR}",
+        "run", "python", "-m", "paper_search_mcp.server"
+      ]
+    },
+    "scholarscope": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory", "${SCHOLARSCOPE_MCP_DIR}",
+        "fastmcp", "run", "src/server.py"
+      ]
+    }
+  }
+}

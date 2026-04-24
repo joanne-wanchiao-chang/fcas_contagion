@@ -1,0 +1,49 @@
+# Scratch directories across all stages (temp files, overflow, prompts)
+*/scratch/
+
+# Large data files (track with git-lfs or exclude)
+02_data_raw/*.csv
+02_data_raw/*.dta
+02_data_raw/*.parquet
+02_data_raw/*.sas7bdat
+
+# Data profile table outputs (large, reproducible from pipeline)
+04_data_profile/tables/*.csv
+
+# Cleaned data (reproducible from pipeline)
+03_data_clean/output/*.csv
+03_data_clean/output/*.dta
+03_data_clean/output/*.parquet
+
+# Agent logs (voluminous, low archival value)
+logs/*
+!logs/CLAUDE.md
+
+# Pipeline update check timestamp (local cache, not project state)
+00_admin/.pipeline_update_check
+
+# MCP server repos (cloned by setup.sh, not tracked)
+mcp-servers/
+
+# Spawn-agent build artifacts (rebuilt by setup.sh)
+tools/spawn-agent/node_modules/
+tools/spawn-agent/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Meeting mode raw audio files (large binary, not version-controlled)
+00_admin/meeting_logs/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# R
+.Rhistory
+.RData
+
+# Stata
+*.log
